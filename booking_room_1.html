@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бронирование номера Стандарт - Система бронирования отеля</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary" style="transition: transform 0.3s ease-in-out; transform: translateY(0px);">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="bi bi-building"></i> Лёгкий бриз
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="rooms.html">Номера</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contacts.html">Контакты</a>
+                    </li>
+                </ul>
+                
+                <!-- <ul class="navbar-nav">
+                    
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                <i class="bi bi-person-circle"></i> Admin
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="/profile">Мой профиль</a></li>
+                                <li><a class="dropdown-item" href="/my-bookings">Мои бронирования</a></li>
+                                
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" href="/admin">Админ панель</a></li>
+                                
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="/logout">Выйти</a></li>
+                            </ul>
+                        </li>
+                    
+                </ul> -->
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        
+            
+        
+
+        
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-lg">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0"><i class="bi bi-calendar-check"></i> Бронирование номера Стандарт</h3>
+                </div>
+                <div class="card-body p-4">
+                    <!-- Room Summary -->
+                    <div class="row mb-4">
+                        <div class="col-md-3">
+                            
+                                <div class="bg-light rounded d-flex align-items-center justify-content-center" style="height: 220px;">
+                                    <img src="img/stand.jpg" class="card-img-top room-image" alt="room 1">
+                                </div>
+                            
+                        </div>
+                        <div class="col-md-9">
+                            <h4>Номер 1 - Стандарт</h4>
+                            <div class="row">
+                                <div class="col-md-6-book">
+                                    <p class="mb-1"><strong>Вместимость:</strong> До 2 гостей</p>
+                                    <p class="mb-1"><strong>Цена в текущем месяце:</strong> 6000 ₽ за ночь</p>
+                                    <p class="mb-1"><strong>Доп спальные места:</strong>
+                                        Двуспальный диван
+                                        и
+                                        Односпальный диван</p>
+                                </div>
+                                <div class="col-md-6">
+                                    
+                                        <p class="mb-1"><strong>Удобства:</strong></p>
+                                        <p class="mb-1">плита, Wi-Fi, телевизор, холодильник, диван, приставка</p>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Booking Form -->
+
+                    <form method="POST" id="bookingForm" onsubmit="return validateBookingForm(event)" action="/booking-confirmation">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="check_in_display" class="form-label">Дата заезда *</label>
+                                <input type="text" class="form-control date-picker" id="check_in_display" placeholder="Выберите дату" readonly="" data-bs-toggle="modal" data-bs-target="#dateRangeModal">
+                                <input type="hidden" id="check_in" name="check_in" value="" required="">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="check_out_display" class="form-label">Дата выезда *</label>
+                                <input type="text" class="form-control date-picker" id="check_out_display" placeholder="Выберите дату" readonly="" data-bs-toggle="modal" data-bs-target="#dateRangeModal">
+                                <input type="hidden" id="check_out" name="check_out" value="" required="">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="mb-3">
+                                    <label class="form-label">Количество гостей *</label>
+                                    <div class="dropdown">
+                                        <button class="form-select text-start" type="button" id="guestsDropdown" data-bs-toggle="dropdown" aria-expanded="false" style="text-align: left;">
+                                            <span id="guestsDisplay">2 взрослых</span>
+                                        </button>
+                                        <div class="dropdown-menu p-3" style="width: 280px; position: absolute; transform: translate3d(0px, 38px, 0px);" data-bs-popper="static">
+                                            <div class="row g-3">
+                                                <!-- Взрослые -->
+                                                <div class="col-12">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <label class="form-label fw-bold mb-0">Взрослые</label>
+                                                        <small class="text-muted">От 14 лет</small>
+                                                    </div>
+                                                    <div class="input-group input-group-sm mt-2">
+                                                        <button class="btn btn-outline-primary" type="button" onclick="changeBookingGuests('adults', -1)">-</button>
+                                                        <input type="number" class="form-control text-center" id="booking_adults" name="adults" value="2" min="1" max="10" oninput="validateBookingManualInput('adults')" onblur="validateBookingManualInput('adults')">
+                                                        <button class="btn btn-outline-primary" type="button" onclick="changeBookingGuests('adults', 1)">+</button>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Дети -->
+                                                <div class="col-12">
+                                                    <div class="d-flex justify-content-between align-items-center">
+                                                        <label class="form-label fw-bold mb-0">Дети</label>
+                                                        <small class="text-muted">От 6 до 13 лет</small>
+                                                    </div>
+                                                    <div class="input-group input-group-sm mt-2">
+                                                        <button class="btn btn-outline-success" type="button" onclick="changeBookingGuests('children', -1)">-</button>
+                                                        <input type="number" class="form-control text-center" id="booking_children" name="children" value="0" min="0" max="10" oninput="validateBookingManualInput('children')" onblur="validateBookingManualInput('children')">
+                                                        <button class="btn btn-outline-success" type="button" onclick="changeBookingGuests('children', 1)">+</button>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-12">
+                                                    <small class="text-muted">Дети до 5 лет включительно проживают бесплатно</small>
+                                                </div>
+                                            </div>
+
+                                            <div class="mt-3 pt-2 border-top">
+                                                <button type="button" class="btn btn-primary w-100" onclick="applyBookingGuests()">Применить</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- Скрытые поля для отправки формы -->
+                                    <input type="hidden" id="total_guests" name="guests" value="2" required="">
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Общая стоимость</label>
+                                <div id="priceCalculation" class="form-control-plaintext fw-bold text-primary">
+                                    <span id="totalPrice">Выберите даты</span>
+                                </div>
+                            </div>
+                        </div>
+
+                      
+
+                        <div class="mb-3">
+                            <label for="special_requests" class="form-label">Особые пожелания (необязательно)</label>
+                            <textarea class="form-control" id="special_requests" name="special_requests" rows="3" placeholder="Любые особые пожелания или требования..."></textarea>
+                        </div>
+
+                        <!-- Terms and Conditions -->
+                        <div class="mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="terms" required="">
+                                <label class="form-check-label" for="terms">
+                                    Я согласен с <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">условиями и положениями</a> *
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="room_detail_1.html" class="btn btn-outline-secondary me-md-2">
+                                <i class="bi bi-arrow-left"></i> Назад к номеру
+                            </a>
+                            <button type="submit" class="btn btn-primary btn-lg px-4" id="submitBtn">
+                                <i class="bi bi-credit-card"></i> Подтвердить бронирование
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Date Range Modal -->
+<div class="modal fade" id="dateRangeModal" tabindex="-1" aria-labelledby="dateRangeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="dateRangeModalLabel">
+                    <i class="bi bi-calendar-range text-primary"></i> Выберите даты проживания
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="dateRangeCalendar">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <button type="button" class="btn btn-outline-secondary btn-sm" id="prevMonth">
+                        <i class="bi bi-chevron-left"></i>
+                    </button>
+                    <h6 class="mb-0 fw-bold">Ноябрь 2025</h6>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" id="nextMonth">
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+                </div>
+                <div class="calendar-modal-grid">
+                    <div class="row text-center mb-2"><div class="col"><small class="text-muted fw-bold">Пн</small></div><div class="col"><small class="text-muted fw-bold">Вт</small></div><div class="col"><small class="text-muted fw-bold">Ср</small></div><div class="col"><small class="text-muted fw-bold">Чт</small></div><div class="col"><small class="text-muted fw-bold">Пт</small></div><div class="col"><small class="text-muted fw-bold">Сб</small></div><div class="col"><small class="text-muted fw-bold">Вс</small></div></div><div class="row mb-1">
+                        <div class="col p-1">
+                            <button type="button" class="btn btn-sm w-100 calendar-modal-day btn-outline-light text-muted border-0" data-date="2025-10-26" disabled="">
+                                27
+                            </button>
+                        </div>
+                    
+                        <div class="col p-1">
+                            <button type="button" class="btn btn-sm w-100 calendar-modal-day btn-outline-light text-muted border-0" data-date="2025-10-27" disabled="">
+                                28
+                            </button>
+                        </div>
+                    
+                        <div class="col p-1">
+                            <button type="button" class="btn btn-sm w-100 calendar-modal-day btn-outline-light text-muted border-0" data-date="2025-10-28" disabled="">
+                                29
+                            </button>
+                        </div>
+                    
+                        <div class="col p-1">
+                            <button type="button" class="btn btn-sm w-100 calendar-modal-day btn-outline-light text-muted border-0" data-date="2025-10-29" disabled="">
+                                30
+                            </button>
+                        </div>
+                    
+                        <div class="col p-1">
+                            <button type="button" class="btn btn-sm w-100 calendar-modal-day btn-outline-light text-muted border-0" data-date="2025-10-30" disabled="">
+                                31
+                            </button>
+                        </div>
+                    
+                        <div class="col p-1">
+                            <button type="button" class="btn btn-sm w-100 calendar-modal-day btn-outline-secondary disabled" data-date="2025-10-31" disabled="">
+                                1
+                            </button>
+                        </div>
+                    
+                        <div class="col p-1">
+                            <button type="button" class="btn btn-sm w-100 calendar-modal-day btn-outline-secondary disabled" data-date="2025-11-01" disabled="">
+                                2
+                            </button>
+                        </div>
+                    </div><div class="row mb-1">
+                        <div class="col p-1">
+                            <button type="button" class="btn btn-sm w-100 calendar-modal-day btn-outline-secondary disabled" data-date="2025-11-02" disabled="">
+                                3
+                            </button>
+                        </div>
+                    
+                        <div class="col p-1">
+                            <button type="button" class="btn btn-sm w-100 calendar-modal-day btn-outline-secondary disabled" data-date="2025-11-03" disabled="">
+                                4
+                            </button>
+                        </div>
+                    
+                        <div class="col p-1">
+                            <button type="button" class="btn btn-sm w-100 calendar-modal-day btn-outline-secondary disabled" data-date="2025-11-04" disabled="">
+                                5
+                            </button>
+                        </div>
+                    
+                        <div class="col p-1">
+                            <button type="button" class="btn btn-sm w-100 calendar-modal-day btn-outline-secondary disabled" data-date="2025-11-05" disabled="">
+                                6
+                            </button>
+                        </div>
+                    
+                        <div class="col p-1">
+                            <button type="button" class="btn btn-sm w-100 calendar-modal-day btn-outline-secondary disabled" data-date="2025-11-06" disabled="">
+                                7
+                            </button>
+                        </div>
+                    
+                        <div class="col p-1">
+                            <button type="button" class="btn btn-sm w-100 calendar-modal-day btn-outline-secondary disabled" data-date="2025-11-07" disabled="">
+                                8
+                            </button>
+                        </div>
+                    
+                        <div class="col p-1">
+                            <button type="button" class="btn btn-sm w-100 calendar-modal-day btn-outline-secondary disabled" data-date="2025-11-08" disabled="">
+                                9
+                            </button>
+                        </div>
+                    </div><div class="row mb-1">
+                        <div class="col p-1">
+                            <button type="button" class="btn btn-sm w-100 calendar-modal-day btn-outline-secondary disabled" data-date="2025-11-09" disabled="">
+                                10
+                            </button>
+                        </div>
+                    
+                        <div class="col p-1">
+                            <button type="button" class="btn btn-sm w-100 calendar-modal-day btn-outline-secondary disabled" data-date="2025-11-10" disabled="">
+                                11
+                            </button>
+                        </div>
+                    
+                        <div class="col p-1">
+                            <button type="button" class="btn btn-sm w-100 calendar-modal-day btn-outline-light border-light" data-date="2025-11-11">
+                                12
+                            </button>
+                        </div>
+                    
+                        <div class="col p-1">
+                            <button type="button" class="btn btn-sm w-100 calendar-modal-day btn-outline-light border-light" data-date="2025-11-12">
+                                13
+                            </button>
+                        </div>
+                    
+                        <div class="col p-1">
+                            <button type="button" class="btn btn-sm w-100 calendar-modal-day btn-outline-light border-light" data-date="2025-11-13">
+                                14
+                            </button>
+                        </div>
+                    
+                        <div class="col p-1">
+                            <button type="button" class="btn btn-sm w-100 calendar-modal-day btn-outline-light border-light" data-date="2025-11-14">
+                                15
+                            </button>
+                        </div>
+                    
+                        <div class="col p-1">
+                            <button type="button" class="btn btn-sm w-100 calendar-modal-day btn-outline-light border-light" data-date="2025-11-15">
+                                16
+                            </button>
+                        </div>
+                    </div><div class="row mb-1">
+                        <div class="col p-1">
+                            <button type="button" class="btn btn-sm w-100 calendar-modal-day btn-outline-light border-light" data-date="2025-11-16">
+                                17
+                            </button>
+                        </div>
+                    
+                        <div class="col p-1">
+                            <button type="button" class="btn btn-sm w-100 calendar-modal-day btn-outline-light border-light" data-date="2025-11-17">
+                                18
+                            </button>
+                        </div>
+                    
+                        <div class="col p-1">
+                            <button type="button" class="btn btn-sm w-100 calendar-modal-day btn-outline-light border-light" data-date="2025-11-18">
+                                19
+                            </button>
+                        </div>
+                    
+                        <div class="col p-1">
+                            <button type="button" class="btn btn-sm w-100 calendar-modal-day btn-outline-light border-light" data-date="2025-11-19">
+                                20
+                            </button>
+                        </div>
+                    
+                        <div class="col p-1">
+                            <button type="button" class="btn btn-sm w-100 calendar-modal-day btn-outline-light border-light" data-date="2025-11-20">
+                                21
+                            </button>
+                        </div>
+                    
+                        <div class="col p-1">
+                            <button type="button" class="btn btn-sm w-100 calendar-modal-day btn-outline-light border-light" data-date="2025-11-21">
+                                22
+                            </button>
+                        </div>
+                    
+                        <div class="col p-1">
+                            <button type="button" class="btn btn-sm w-100 calendar-modal-day btn-outline-light border-light" data-date="2025-11-22">
+                                23
+                            </button>
+                        </div>
+                    </div><div class="row mb-1">
+                        <div class="col p-1">
+                            <button type="button" class="btn btn-sm w-100 calendar-modal-day btn-outline-light border-light" data-date="2025-11-23">
+                                24
+                            </button>
+                        </div>
+                    
+                        <div class="col p-1">
+                            <button type="button" class="btn btn-sm w-100 calendar-modal-day btn-outline-light border-light" data-date="2025-11-24">
+                                25
+                            </button>
+                        </div>
+                    
+                        <div class="col p-1">
+                            <button type="button" class="btn btn-sm w-100 calendar-modal-day btn-outline-light border-light" data-date="2025-11-25">
+                                26
+                            </button>
+                        </div>
+                    
+                        <div class="col p-1">
+                            <button type="button" class="btn btn-sm w-100 calendar-modal-day btn-outline-light border-light" data-date="2025-11-26">
+                                27
+                            </button>
+                        </div>
+                    
+                        <div class="col p-1">
+                            <button type="button" class="btn btn-sm w-100 calendar-modal-day btn-outline-light border-light" data-date="2025-11-27">
+                                28
+                            </button>
+                        </div>
+                    
+                        <div class="col p-1">
+                            <button type="button" class="btn btn-sm w-100 calendar-modal-day btn-outline-light border-light" data-date="2025-11-28">
+                                29
+                            </button>
+                        </div>
+                    
+                        <div class="col p-1">
+                            <button type="button" class="btn btn-sm w-100 calendar-modal-day btn-outline-light border-light" data-date="2025-11-29">
+                                30
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                <div class="mt-3 p-3 bg-light rounded">
+                    <div id="selectedDatesDisplay" class="text-center text-muted">
+                        Выберите дату заезда и выезда
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Отмена</button>
+                <button type="button" class="btn btn-primary" id="confirmDates" disabled="">
+                    <i class="bi bi-check-circle"></i> Подтвердить даты
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Terms and Conditions Modal -->
+<div class="modal fade" id="termsModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Условия и положения</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <h6>Условия бронирования</h6>
+                <ul>
+                    <li>Время заезда 14:00, время выезда 12:00</li>
+                    <li>Дети до 5 лет проживают бесплатно</li>
+                    <li>Отмена бронирования должна быть сделана минимум за 24 часа</li>
+                    <li>При заезде требуется действительный документ удостоверяющий личность</li>
+                    <li>Тарифы номеров облагаются применимыми налогами</li>
+                    <li>Курение в номерах запрещено</li>
+                    <li>Размещение с домашними животными разрешено с предварительным согласованием и доплатой</li>
+                </ul>
+
+                <h6>Условия оплаты</h6>
+                <ul>
+                    <li>Оплата требуется при заезде</li>
+                    <li>Мы принимаем основные кредитные карты и наличные</li>
+                    <li>Может потребоваться залог</li>
+                </ul>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Принять</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    </main>
+
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Лёгкий бриз</h5>
+                    <p>Ваш дом вдали от дома. Заезд с 14:00, выезд до 12:00. Дети до 5 лет проживают бесплатно.</p>
+                </div>
+                <div class="col-md-6">
+                    <h6>Свяжитесь с нами</h6>
+                    <p><i class="bi bi-telephone"></i> +7 9999999999</p>
+                    <p><i class="bi bi-telephone"></i> +7 9999999998</p>
+                    <p><i class="bi bi-envelope"></i> hotelspa@gmail.com</p>
+                    <p><i class="bi bi-geo-alt"></i> Республика Океания</p>
+                    <p><i class="bi bi-clock"></i> Время работы: по московскому времени (UTC+3)</p>
+                </div>
+            </div>
+            <hr class="my-3">
+            <div class="text-center">
+                <p>© 2025 Лёгкий бриз. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/main.js"></script>
+    <script>
+        // Установить московский часовой пояс для всего сайта
+        window.MOSCOW_TIMEZONE = 'Europe/Moscow';
+        
+        // Функция для получения московского времени
+        window.getMoscowTime = function() {
+            return new Date(new Date().toLocaleString("en-US", {timeZone: "Europe/Moscow"}));
+        };
+        
+        // Функция для получения московской даты
+        window.getMoscowDate = function() {
+            const moscowTime = getMoscowTime();
+            moscowTime.setHours(0, 0, 0, 0);
+            return moscowTime;
+        };
+    </script>
+    
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Date Range Calendar
+    class DateRangeCalendar {
+        constructor(containerId, options = {}) {
+            this.container = document.getElementById(containerId);
+            this.currentDate = new Date();
+            this.selectedStart = null;
+            this.selectedEnd = null;
+            this.minDate = options.minDate || new Date();
+            this.onDateSelect = options.onDateSelect || function() {};
+
+            this.render();
+        }
+
+        render() {
+            const year = this.currentDate.getFullYear();
+            const month = this.currentDate.getMonth();
+
+            this.container.innerHTML = `
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <button type="button" class="btn btn-outline-secondary btn-sm" id="prevMonth">
+                        <i class="bi bi-chevron-left"></i>
+                    </button>
+                    <h6 class="mb-0 fw-bold">${this.getMonthName(month)} ${year}</h6>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" id="nextMonth">
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+                </div>
+                <div class="calendar-modal-grid">
+                    ${this.renderCalendarGrid(year, month)}
+                </div>
+            `;
+
+            this.attachEventListeners();
+        }
+
+        renderCalendarGrid(year, month) {
+            const firstDay = new Date(year, month, 1);
+            const lastDay = new Date(year, month + 1, 0);
+            const startDate = new Date(firstDay);
+
+            // Adjust start date to begin with Monday
+            const dayOfWeek = firstDay.getDay();
+            const mondayOffset = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+            startDate.setDate(firstDay.getDate() + mondayOffset);
+
+            let html = '<div class="row text-center mb-2">';
+            const dayNames = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+            dayNames.forEach(day => {
+                html += `<div class="col"><small class="text-muted fw-bold">${day}</small></div>`;
+            });
+            html += '</div>';
+
+            const currentDate = new Date(startDate);
+            for (let week = 0; week < 6; week++) {
+                html += '<div class="row mb-1">';
+                for (let day = 0; day < 7; day++) {
+                    const dateStr = currentDate.toISOString().split('T')[0];
+                    const isCurrentMonth = currentDate.getMonth() === month;
+                    const isDisabled = currentDate < this.minDate;
+                    const isSelected = this.isDateSelected(currentDate);
+                    const isInRange = this.isDateInRange(currentDate);
+                    const isToday = this.isToday(currentDate);
+
+                    let classes = 'col p-1';
+                    let btnClasses = 'btn btn-sm w-100 calendar-modal-day';
+
+                    if (!isCurrentMonth) {
+                        btnClasses += ' btn-outline-light text-muted border-0';
+                    } else if (isDisabled) {
+                        btnClasses += ' btn-outline-secondary disabled';
+                    } else if (isSelected) {
+                        btnClasses += ' btn-primary';
+                    } else if (isInRange) {
+                        btnClasses += ' bg-primary bg-opacity-25 border-primary text-primary';
+                    } else if (isToday) {
+                        btnClasses += ' btn-outline-primary border-2';
+                    } else {
+                        btnClasses += ' btn-outline-light border-light';
+                    }
+
+                    html += `
+                        <div class="${classes}">
+                            <button type="button" class="${btnClasses}"
+                                    data-date="${dateStr}"
+                                    ${isDisabled ? 'disabled' : ''}>
+                                ${currentDate.getDate()}
+                            </button>
+                        </div>
+                    `;
+
+                    currentDate.setDate(currentDate.getDate() + 1);
+                }
+                html += '</div>';
+
+                if (currentDate.getMonth() !== month && week >= 4) break;
+            }
+
+            return html;
+        }
+
+        attachEventListeners() {
+            document.getElementById('prevMonth').addEventListener('click', () => {
+                this.currentDate.setMonth(this.currentDate.getMonth() - 1);
+                this.render();
+            });
+
+            document.getElementById('nextMonth').addEventListener('click', () => {
+                this.currentDate.setMonth(this.currentDate.getMonth() + 1);
+                this.render();
+            });
+
+            this.container.querySelectorAll('.calendar-modal-day').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    if (e.target.disabled) return;
+
+                    const selectedDate = new Date(e.target.dataset.date + 'T00:00:00');
+                    this.selectDate(selectedDate);
+                });
+            });
+        }
+
+        selectDate(date) {
+            if (!this.selectedStart || (this.selectedStart && this.selectedEnd)) {
+                // Start new selection
+                this.selectedStart = new Date(date.getTime());
+                this.selectedEnd = null;
+            } else if (date < this.selectedStart) {
+                // Selected date is before start, make it the new start
+                this.selectedEnd = this.selectedStart;
+                this.selectedStart = new Date(date.getTime());
+            } else {
+                // Selected date is after start, make it the end
+                this.selectedEnd = new Date(date.getTime());
+            }
+
+            this.render();
+            this.onDateSelect(this.selectedStart, this.selectedEnd);
+        }
+
+        isDateSelected(date) {
+            if (!this.selectedStart) return false;
+
+            const dateStr = date.toISOString().split('T')[0];
+            const startStr = this.selectedStart.toISOString().split('T')[0];
+            const endStr = this.selectedEnd ? this.selectedEnd.toISOString().split('T')[0] : null;
+
+            return dateStr === startStr || (endStr && dateStr === endStr);
+        }
+
+        isDateInRange(date) {
+            if (!this.selectedStart || !this.selectedEnd) return false;
+            return date > this.selectedStart && date < this.selectedEnd;
+        }
+
+        isToday(date) {
+            const today = new Date();
+            return date.toDateString() === today.toDateString();
+        }
+
+        getMonthName(month) {
+            const months = [
+                'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
+                'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'
+            ];
+            return months[month];
+        }
+
+        reset() {
+            this.selectedStart = null;
+            this.selectedEnd = null;
+            this.render();
+        }
+    }
+
+    // Initialize calendar
+    const today = new Date();
+    const tomorrow = new Date(today);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+
+    const checkInInput = document.getElementById('check_in');
+    const checkOutInput = document.getElementById('check_out');
+    const checkInDisplay = document.getElementById('check_in_display');
+    const checkOutDisplay = document.getElementById('check_out_display');
+    const selectedDatesDisplay = document.getElementById('selectedDatesDisplay');
+    const confirmDatesBtn = document.getElementById('confirmDates');
+    const dateRangeModal = new bootstrap.Modal(document.getElementById('dateRangeModal'));
+
+    // Initialize display with existing values
+    if (checkInInput.value) {
+        const date = new Date(checkInInput.value);
+        checkInDisplay.value = date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
+    }
+    if (checkOutInput.value) {
+        const date = new Date(checkOutInput.value);
+        checkOutDisplay.value = date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
+    }
+
+    const calendar = new DateRangeCalendar('dateRangeCalendar', {
+        minDate: today,
+        onDateSelect: function(startDate, endDate) {
+            if (startDate && endDate) {
+                const options = { day: 'numeric', month: 'short', year: 'numeric' };
+                selectedDatesDisplay.innerHTML = `
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <i class="bi bi-calendar-check text-primary"></i>
+                            <strong>Заезд:</strong> ${startDate.toLocaleDateString('ru-RU', options)}
+                        </div>
+                        <div>
+                            <i class="bi bi-calendar-x text-primary"></i>
+                            <strong>Выезд:</strong> ${endDate.toLocaleDateString('ru-RU', options)}
+                        </div>
+                    </div>
+                    <div class="text-center mt-2">
+                        <small class="text-muted">
+                            ${Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24))}
+                            ${Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24)) === 1 ? 'ночь' :
+                              Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24)) < 5 ? 'ночи' : 'ночей'}
+                        </small>
+                    </div>
+                `;
+                confirmDatesBtn.disabled = false;
+            } else if (startDate) {
+                const options = { day: 'numeric', month: 'short', year: 'numeric' };
+                selectedDatesDisplay.innerHTML = `
+                    <div class="text-center">
+                        <i class="bi bi-calendar text-primary"></i>
+                        <strong>Заезд:</strong> ${startDate.toLocaleDateString('ru-RU', options)}
+                        <br><small class="text-muted">Выберите дату выезда</small>
+                    </div>
+                `;
+                confirmDatesBtn.disabled = true;
+            } else {
+                selectedDatesDisplay.innerHTML = 'Выберите дату заезда и выезда';
+                confirmDatesBtn.disabled = true;
+            }
+        }
+    });
+
+    // Open modal when clicking on date inputs
+    document.querySelectorAll('.date-picker').forEach(input => {
+        input.addEventListener('click', function() {
+            calendar.reset();
+            selectedDatesDisplay.innerHTML = 'Выберите дату заезда и выезда';
+            confirmDatesBtn.disabled = true;
+        });
+    });
+
+    // Confirm dates button
+    confirmDatesBtn.addEventListener('click', function() {
+        if (calendar.selectedStart && calendar.selectedEnd) {
+            const startDate = calendar.selectedStart.getFullYear() + '-' +
+                             String(calendar.selectedStart.getMonth() + 1).padStart(2, '0') + '-' +
+                             String(calendar.selectedStart.getDate()).padStart(2, '0');
+            const endDate = calendar.selectedEnd.getFullYear() + '-' +
+                           String(calendar.selectedEnd.getMonth() + 1).padStart(2, '0') + '-' +
+                           String(calendar.selectedEnd.getDate()).padStart(2, '0');
+
+            checkInInput.value = startDate;
+            checkOutInput.value = endDate;
+
+            // Update display text
+            const options = { day: 'numeric', month: 'short' };
+            checkInDisplay.value = calendar.selectedStart.toLocaleDateString('ru-RU', options);
+            checkOutDisplay.value = calendar.selectedEnd.toLocaleDateString('ru-RU', options);
+
+            dateRangeModal.hide();
+            calculatePrice();
+        }
+    });
+
+    // Reset modal when closed
+    document.getElementById('dateRangeModal').addEventListener('hidden.bs.modal', function() {
+        calendar.reset();
+        selectedDatesDisplay.innerHTML = 'Выберите дату заезда и выезда';
+        confirmDatesBtn.disabled = true;
+    });
+
+    // Event listeners for price calculation
+    if (checkInInput) {
+        checkInInput.addEventListener('change', calculatePrice);
+    }
+    if (checkOutInput) {
+        checkOutInput.addEventListener('change', calculatePrice);
+    }
+
+    const adultsInput = document.getElementById('booking_adults');
+    const childrenInput = document.getElementById('booking_children');
+
+    if (adultsInput) {
+        adultsInput.addEventListener('change', calculatePrice);
+    }
+    if (childrenInput) {
+        childrenInput.addEventListener('change', calculatePrice);
+    }
+
+    // Initial calculation
+    calculatePrice();
+});
+
+// функция расчета стоимости
+function calculatePrice() {
+    const checkInInput = document.getElementById('check_in');
+    const checkOutInput = document.getElementById('check_out');
+    const totalPriceEl = document.getElementById('totalPrice');
+
+    if (checkInInput.value && checkOutInput.value) {
+        const checkIn = new Date(checkInInput.value);
+        const checkOut = new Date(checkOutInput.value);
+        const nights = Math.ceil((checkOut - checkIn) / (1000 * 60 * 60 * 24));
+
+        if (nights > 0) {
+            const pricePerNight = 6000;
+            const total = nights * pricePerNight;
+            
+            const nightsText = nights === 1 ? 'ночь' : nights < 5 ? 'ночи' : 'ночей';
+            totalPriceEl.innerHTML = `${total.toLocaleString('ru-RU')} ₽ (${nights} ${nightsText})`;
+        } else {
+            totalPriceEl.innerHTML = 'Неверные даты';
+        }
+    } else {
+        totalPriceEl.innerHTML = 'Выберите даты';
+    }
+}
+
+function changeBookingGuests(type, change) {
+    event.stopPropagation();
+    const input = document.getElementById('booking_' + type);
+    let value = parseInt(input.value);
+    const min = parseInt(input.min);
+    const max = parseInt(input.max);
+
+    let newValue = value + change;
+
+    if (newValue >= min && newValue <= max) {
+        input.value = newValue;
+        updateBookingGuestsDisplay();
+        calculatePrice();
+    }
+}
+
+function validateBookingManualInput(type) {
+    const input = document.getElementById('booking_' + type);
+    let value = input.value;
+
+    // Убираем ведущие нули
+    if (value.startsWith('0') && value.length > 1) {
+        value = value.replace(/^0+/, '');
+        value = value === '' ? '0' : value;
+        input.value = value;
+    }
+
+    let numValue = parseInt(value);
+    const min = parseInt(input.min);
+    const max = parseInt(input.max);
+
+    // Валидация значения
+    if (isNaN(numValue)) {
+        numValue = min;
+    } else if (numValue < min) {
+        numValue = min;
+    } else if (numValue > max) {
+        numValue = max;
+    } else if (!Number.isInteger(numValue)) {
+        numValue = Math.round(numValue);
+    }
+
+    input.value = numValue;
+    updateBookingGuestsDisplay();
+    calculatePrice();
+}
+
+function getCapacity() {
+    let capacity = 2;
+    capacity += 1;
+    capacity += 2;
+    return capacity;
+}
+
+function updateBookingGuestsDisplay() {
+    const adults = document.getElementById('booking_adults').value;
+    const children = document.getElementById('booking_children').value;
+    const total = parseInt(adults) + parseInt(children);
+
+    let displayText = '';
+    if (parseInt(children) === 0) {
+        displayText = `${adults} ${getRussianWord(adults, ['взрослый', 'взрослых', 'взрослых'])}`;
+    } else {
+        displayText = `${adults} ${getRussianWord(adults, ['взрослый', 'взрослых', 'взрослых'])}, ${children} ${getRussianWord(children, ['ребенок', 'ребенка', 'детей'])}`;
+    }
+
+    document.getElementById('guestsDisplay').textContent = displayText;
+    document.getElementById('total_guests').value = total;
+
+    // Проверяем не превышает ли общее количество вместимость номера
+    const capacity = getCapacity();
+    if (total > capacity) {
+        document.getElementById('guestsDisplay').classList.add('text-danger');
+    } else {
+        document.getElementById('guestsDisplay').classList.remove('text-danger');
+    }
+
+    calculatePrice();
+}
+
+function getRussianWord(number, words) {
+    number = Math.abs(number) % 100;
+    let n = number % 10;
+    if (number > 10 && number < 20) return words[2];
+    if (n > 1 && n < 5) return words[1];
+    if (n == 1) return words[0];
+    return words[2];
+}
+
+function applyBookingGuests() {
+    const total = parseInt(document.getElementById('booking_adults').value) +
+                  parseInt(document.getElementById('booking_children').value);
+    const capacity = getCapacity();
+
+    if (total > capacity) {
+        alert(`Превышена вместимость номера! Максимум: ${capacity} гостей`);
+        return false;
+    }
+
+    // Закрываем dropdown
+    const dropdown = bootstrap.Dropdown.getInstance(document.getElementById('guestsDropdown'));
+    dropdown.hide();
+    calculatePrice();
+    return true;
+}
+
+// Предотвращаем закрытие dropdown при клике внутри
+document.addEventListener('DOMContentLoaded', function() {
+    const guestsMenu = document.querySelector('#guestsDropdown + .dropdown-menu');
+    if (guestsMenu) {
+        guestsMenu.addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+    }
+
+    updateBookingGuestsDisplay();
+});
+
+
+function validateBookingForm(event) {
+    // Проверка вместимости
+    const total = parseInt(document.getElementById('booking_adults').value) +
+                  parseInt(document.getElementById('booking_children').value);
+    const capacity = getCapacity();
+
+    if (total > capacity) {
+        alert(`Превышена вместимость номера! Максимум: ${capacity} гостей`);
+        event.preventDefault();
+        return false;
+    }
+
+    // Проверка дат заезда и выезда
+    const checkIn = document.getElementById('check_in').value;
+    const checkOut = document.getElementById('check_out').value;
+
+    if (!checkIn || !checkOut) {
+        alert('Пожалуйста, выберите даты заезда и выезда');
+        event.preventDefault();
+        return false;
+    }
+
+    // Проверка что дата выезда позже даты заезда
+    const checkInDate = new Date(checkIn);
+    const checkOutDate = new Date(checkOut);
+
+    if (checkInDate >= checkOutDate) {
+        alert('Дата выезда должна быть позже даты заезда');
+        event.preventDefault();
+        return false;
+    }
+
+    // Проверка что дата заезда не в прошлом
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    if (checkInDate < today) {
+        alert('Дата заезда не может быть в прошлом');
+        event.preventDefault();
+        return false;
+    }
+
+    return true;
+}
+</script>
+
+
+<button class="btn btn-primary position-fixed bottom-0 end-0 m-4 rounded-circle" style="display: none; z-index: 1000;"><i class="bi bi-arrow-up"></i></button>
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная - Система бронирования отеля</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary" style="transition: transform 0.3s ease-in-out; transform: translateY(0px);">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="bi bi-building"></i> Лёгкий бриз
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="rooms.html">Номера</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contacts.html">Контакты</a>
+                    </li>
+                </ul>
+                
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        
+            
+        
+
+        
+<!-- Hero Section -->
+<div class="hero-section">
+    <div class="container">
+        <div class="row justify-content-center text-center">
+            <div class="col-lg-8">
+                <h1 class="display-4 fw-bold mb-4">Добро пожаловать в Лёгкий бриз</h1>
+                <p class="lead mb-4">Испытайте роскошь и комфорт среди Океанских гор. Забронируйте свой идеальный отдых уже сегодня.</p>
+                <a href="rooms.html" class="btn btn-light btn-lg px-5 py-3">
+                    <i class="bi bi-search"></i> Посмотреть номера
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="container my-5">
+    <!-- About Hotel Section -->
+    <div class="row mb-5">
+        <div class="col-lg-10 mx-auto">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <h2 class="display-6 text-primary mb-3">О нашем отеле</h2>
+                        <div class="mx-auto" style="width: 60px; height: 3px; background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));"></div>
+                    </div>
+                    
+                    <div class="row align-items-center">
+                        <div class="col-lg-8">
+                            <p class="lead text-muted mb-4">
+                                Лёгкий бриз расположен в живописном курортном поселке Океанид на берегу Черного моря, 
+                                всего в нескольких минутах ходьбы от пляжа и железнодорожной станции.
+                            </p>
+                            
+                            <p class="mb-3">
+                                Наш отель предлагает комфортабельные номера различных категорий с современными удобствами 
+                                и прекрасным видом на море или горы. Мы гордимся высоким уровнем сервиса и индивидуальным 
+                                подходом к каждому гостю.
+                            </p>
+                            
+                            <p class="mb-4">
+                                Океанид — идеальное место для семейного отдыха и романтических путешествий. Здесь вы найдете 
+                                чистые галечные пляжи, целебный морской воздух, живописные горные пейзажи и гостеприимство 
+                                океанского народа.
+                            </p>
+                            
+                            <div class="row text-center">
+                                <div class="col-md-4 mb-3">
+                                    <div class="d-flex align-items-center justify-content-center mb-2">
+                                        <i class="bi bi-geo-alt-fill text-primary me-2"></i>
+                                        <strong>Расположение</strong>
+                                    </div>
+                                    <small class="text-muted">30 метров от моря<br>У железнодорожной станции<br>3 минуты до пляжа</small>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <div class="d-flex align-items-center justify-content-center mb-2">
+                                        <i class="bi bi-star-fill text-primary me-2"></i>
+                                        <strong>Сервис</strong>
+                                    </div>
+                                    <small class="text-muted">Круглосуточная стойка<br>Индивидуальный подход</small>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <div class="d-flex align-items-center justify-content-center mb-2">
+                                        <i class="bi bi-heart-fill text-primary me-2"></i>
+                                        <strong>Атмосфера</strong>
+                                    </div>
+                                    <small class="text-muted">Семейный уют<br>Океанское гостеприимство</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-4 text-center">
+                            <div class="position-relative">
+                                <img src="img/sea.jpeg" class="img-fluid rounded shadow" alt="Вид на море из отеля" style="max-height: 300px; object-fit: cover;">
+                                <div class="position-absolute bottom-0 start-0 end-0 bg-dark bg-opacity-75 text-white p-2 rounded-bottom">
+                                    <small><i class="bi bi-camera"></i> Вид на Чёрном море</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Featured Rooms -->
+    <h2 class="mb-4 text-center">Рекомендуемые номера</h2>
+     <!-- Room Grid -->
+    <div class="row">
+        
+            
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card room-card h-100 border-0 shadow-sm" style="transform: translateY(0px);">
+                        <div class="room-image-container">
+                            
+                                <img src="img/stand.jpg" class="card-img-top room-image" alt="room 1">
+                            
+                            
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h5 class="card-title mb-0">Стандарт</h5>
+                            </div>
+                            <!-- <p class="card-text text-muted small">вчапмролшщздх ампиртлодльждж мпирлтодьбжджю ампиртшоль ампиртольд ампниргтшощьлз амприотльд амприотль амприолтдь...</p> -->
+
+                            
+                                <div class="mb-3">
+                                    <small class="text-muted">
+                                        <i class="bi bi-star"></i> плита Wi-Fi телевизор холодильник диван приставка
+                                    </small>
+                                </div>
+                            
+
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="h5 text-primary mb-0">6000 ₽</span>
+                                    <small class="text-muted d-block">за ночь</small>
+                                </div>
+                                <div class="text-end">
+                                    <small class="text-muted d-block">
+                                        <i class="bi bi-people"></i> Для 2 гостей (максимум: 5 гостей)
+                                    </small>
+                                    
+                                        <small class="text-muted">
+                                            Заезд 14:00 • Выезд 12:00
+                                        </small>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card room-card h-100 border-0 shadow-sm" style="transform: translateY(0px);">
+                        <div class="room-image-container">
+                            
+                                <img src="img/lux.jpg" class="card-img-top room-image" alt="room 2">
+
+                            
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h5 class="card-title mb-0">Люкс</h5>
+                            </div>
+                          
+
+                            <div class="mb-3">
+                                    <small class="text-muted">
+                                        <i class="bi bi-star"></i> плита Wi-Fi телевизор холодильник диван приставка
+                                    </small>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="h5 text-primary mb-0">7000 ₽</span>
+                                    <small class="text-muted d-block">за ночь</small>
+                                </div>
+                                <div class="text-end">
+                                    <small class="text-muted d-block">
+                                        <i class="bi bi-people"></i> Для 5 гостей (максимум: 5 гостей)
+                                    </small>
+                                    
+                                        <small class="text-muted">
+                                            Заезд 14:00 • Выезд 12:00
+                                        </small>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card room-card h-100 border-0 shadow-sm" style="transform: translateY(0px);">
+                        <div class="room-image-container">
+                            
+                                <img src="img/delux.jpg" class="card-img-top room-image" alt="room 2">
+                            
+                            
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h5 class="card-title mb-0">Делюкс</h5>
+                            </div>
+                           
+
+                            <div class="mb-3">
+                                    <small class="text-muted">
+                                        <i class="bi bi-star"></i> плита Wi-Fi телевизор холодильник диван приставка
+                                    </small>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="h5 text-primary mb-0">8000 ₽</span>
+                                    <small class="text-muted d-block">за ночь</small>
+                                </div>
+                                <div class="text-end">
+                                    <small class="text-muted d-block">
+                                        <i class="bi bi-people"></i> Для 3 гостей (максимум: 5 гостей)
+                                    </small>
+                                    
+                                        <small class="text-muted">
+                                            Заезд 14:00 • Выезд 12:00
+                                        </small>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+    </div>
+    
+    <div class="text-center mt-4">
+        <a href="rooms.html" class="btn btn-outline-primary btn-lg">
+            Все номера <i class="bi bi-arrow-right"></i>
+        </a>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="bg-light py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Почему выбирают Лёгкий бриз?</h2>
+        <div class="row">
+            <div class="col-md-4 text-center mb-4">
+                <div class="feature-icon mb-3">
+                    <i class="bi bi-wifi text-primary" style="font-size: 3rem;"></i>
+                </div>
+                <h4>Бесплатный WiFi</h4>
+                <p class="text-muted">Оставайтесь на связи с бесплатным высокоскоростным интернетом во всех номерах и общественных зонах.</p>
+            </div>
+            <div class="col-md-4 text-center mb-4">
+                <div class="feature-icon mb-3">
+                    <i class="bi bi-car-front text-primary" style="font-size: 3rem;"></i>
+                </div>
+                <h4>Бесплатная парковка</h4>
+                <p class="text-muted">Удобная и безопасная парковка доступна для всех гостей без дополнительной платы.</p>
+            </div>
+            <div class="col-md-4 text-center mb-4">
+                <div class="feature-icon mb-3">
+                    <i class="bi bi-door-open text-primary" style="font-size: 3rem;"></i>
+                </div>
+                <h4>Удобное время заезда</h4>
+                <p class="text-muted">Заезд с 14:00, выезд до 12:00. Дети до 5 лет проживают бесплатно при размещении с родителями.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+    </main>
+
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Лёгкий бриз</h5>
+                    <p>Ваш дом вдали от дома. Заезд с 14:00, выезд до 12:00. Дети до 5 лет проживают бесплатно.</p>
+                </div>
+                <div class="col-md-6">
+                    <h6>Свяжитесь с нами</h6>
+                    <p><i class="bi bi-telephone"></i> +7 9999999999</p>
+                    <p><i class="bi bi-telephone"></i> +7 9999999999</p>
+                    <p><i class="bi bi-envelope"></i> hotelspa@gmail.com</p>
+                    <p><i class="bi bi-geo-alt"></i> Республика Океания</p>
+                    <p><i class="bi bi-clock"></i> Время работы: по московскому времени (UTC+3)</p>
+                </div>
+            </div>
+            <hr class="my-3">
+            <div class="text-center">
+                <p>© 2025 Лёгкий бриз. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/main.js"></script>
+    <script>
+        // Установить московский часовой пояс для всего сайта
+        window.MOSCOW_TIMEZONE = 'Europe/Moscow';
+        
+        // Функция для получения московского времени
+        window.getMoscowTime = function() {
+            return new Date(new Date().toLocaleString("en-US", {timeZone: "Europe/Moscow"}));
+        };
+        
+        // Функция для получения московской даты
+        window.getMoscowDate = function() {
+            const moscowTime = getMoscowTime();
+            moscowTime.setHours(0, 0, 0, 0);
+            return moscowTime;
+        };
+    </script>
+    
+
+
+<button class="btn btn-primary position-fixed bottom-0 end-0 m-4 rounded-circle" style="display: none; z-index: 1000;"><i class="bi bi-arrow-up"></i></button></body></html>
